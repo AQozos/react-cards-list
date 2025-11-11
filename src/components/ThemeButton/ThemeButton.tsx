@@ -1,11 +1,12 @@
+import type { TTheme } from "../../types";
 import "./ThemeButton.css"
 import { useEffect, useState } from "react";
 
 const ThemeButton = () => {
-    const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
+    const [theme, setTheme] = useState<TTheme>(localStorage.getItem('theme') as (TTheme | null) ?? 'light');
 
     useEffect(() => {
-        document.querySelector('body').setAttribute('data-theme', theme);
+        document.querySelector('body')!.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
     }, [theme])
 

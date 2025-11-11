@@ -1,8 +1,13 @@
 import './Card.css'
-import withModal from '../hoc/withModal';
+import withModal, { type WithModalProps } from '../hoc/withModal';
 import Modal from '../ui/Modal/Modal';
+import type { ICard } from '../../types';
 
-const Card = ({card, onOpen, onClose, open}) => {
+interface CardProps {
+    card: ICard,
+}
+
+const Card = ({card, onOpen, onClose, open}: CardProps & WithModalProps) => {
     return (
         <>
             <div className='card' onClick={onOpen}>

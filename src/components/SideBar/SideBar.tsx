@@ -1,7 +1,13 @@
 import { useState } from 'react'
 import './SideBar.css'
+import type { TSideBarCategory } from '../../types'
 
-export default function SideBar({filter, category}) {
+interface SideBarProps {
+    filter: (category: TSideBarCategory) => void,
+    category: TSideBarCategory
+}
+
+export default function SideBar({filter, category}: SideBarProps) {
     const [onActive, setOnActive] = useState('all')
 
     const sidebarList = [
@@ -17,8 +23,8 @@ export default function SideBar({filter, category}) {
                 {sidebarList.map((element, index) =>
                     <li key={element[index]}>
                         <button 
-                            className={(category === element.toLowerCase()) ? ('active'): undefined}
-                            onClick={() => filter(element.toLowerCase())}
+                            className={(category === element.toLowerCase()) ? ('active'): ''}
+                            onClick={() => filter(element.toLowerCase() as TSideBarCategory)}
                         >
                             {element}
                         </button>

@@ -1,7 +1,13 @@
-import { useState } from "react";
+import { useState, type FC } from "react";
 
-const withModal = (Card) => {
-    return function WithModal(props) {
+export interface WithModalProps {
+    onOpen: () => void,
+    onClose: () => void,
+    open: boolean
+}
+
+const withModal = <P extends object>(Card: FC<P & WithModalProps>) => {
+    return function WithModal(props: P) {
         const [modalActive, setModalActive] = useState(false);
 
         const onClose = () => setModalActive(false);
