@@ -1,4 +1,6 @@
-export const data = [
+import type { ICard } from "./types";
+
+export const data: ICard[] = [
   {
     name: 'Black tea',
     category: 'tea',

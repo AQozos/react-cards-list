@@ -1,7 +1,12 @@
 import './CardList.css'
 import Card from '../Card/Card'
+import type { ICard } from '../../types'
 
-export default function CardList({resultCardList}) {
+interface CardListProps {
+    resultCardList: ICard[]
+}
+
+export default function CardList({resultCardList}: CardListProps) {
 
     return(
         <>
@@ -9,7 +14,7 @@ export default function CardList({resultCardList}) {
                 <section className='card-list'>
                 {
                     resultCardList.map(card =>
-                        <Card key={card.name + Date.now()} card={card}/>
+                        <Card key={card.name + Date.now()} card={card} />
                     )
                 }
                 </section>
